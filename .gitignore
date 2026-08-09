@@ -1,0 +1,25 @@
+# Build output directory & compilation artifacts
+build/
+*.elf
+*.o
+*.bin
+*.hex
+*.map
+*.d
+*.a
+*.so
+*.exe
+
+# Customization and Skill instructions
+[sS][kK][iI][lL][lL].[mM][dD]
+**/SKILL.md
+**/skill.md
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+.agent/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
