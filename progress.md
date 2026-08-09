@@ -23,11 +23,11 @@
   - [x] 1.6 Implement `uart_write_char()` and `uart_read_char()` polling functions
   - [x] 1.7 Implement basic echo in `main.c` with LED toggle indicator
 
-- [ ] **Phase 2: Interrupt-Driven UART Driver (Non-Blocking I/O)**
-  - [ ] 2.1 Enable `RXNEIE` in `USART2_CR1`
-  - [ ] 2.2 Enable NVIC IRQ #38 (`USART2_IRQn`) in `NVIC_ISER1`
-  - [ ] 2.3 Implement `USART2_IRQHandler()` in `src/uart.c` (override default weak handler in `stm32_startup.c`)
-  - [ ] 2.4 Verify background execution: LED blinks in `main()` while UART receives and echos characters asynchronously
+- [x] **Phase 2: Interrupt-Driven UART Driver (Non-Blocking I/O)**
+  - [x] 2.1 Enable `RXNEIE` in `USART2_CR1`
+  - [x] 2.2 Enable NVIC IRQ #38 (`USART2_IRQn`) in `NVIC_ISER1`
+  - [x] 2.3 Implement `USART2_IRQHandler()` in `src/main.c` (override default weak handler in `stm32_startup.c`)
+  - [x] 2.4 Verify background execution: LED blinks in `main()` while UART receives and echos characters asynchronously
 
 - [ ] **Phase 3: Data Buffering Architectures (Ring Buffer vs. Ping-Pong Buffer)**
   - [ ] 3.1 Implement **Circular (Ring) Buffer** for byte-by-byte streaming
@@ -49,3 +49,4 @@
 
 ## Log / Progress Notes
 * **2026-08-08**: Created `progress.md` roadmap and workspace skill `.agents/skills/stm32-baremetal-uart/SKILL.md`. Fixed Makefile pattern rule for driver source directory. Completed Phase 1 (Bare-metal polling UART driver with `uart_init`, `uart_write_char`, `uart_read_char`, `uart_write_string`, and loopback echo in `main.c`). Build verified cleanly (0 errors, 0 warnings). Next step tomorrow: Phase 2 (Interrupt-driven driver with NVIC IRQ #38).
+* **2026-08-09**: Completed Phase 2 (Interrupt-Driven UART Driver). Added `USART_CR1_RXNEIE` & `NVIC_ISER1` definitions in `uart.h`, enabled IRQ 38 in `uart_init()`, and implemented `USART2_IRQHandler()` in `main.c` with `USART_SR_RXNE` flag check. Green LED blinks continuously in background loop while UART handles I/O asynchronously in ISR. Compilation verified (0 errors, 0 warnings).

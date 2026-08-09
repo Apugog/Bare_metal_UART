@@ -24,8 +24,10 @@ void uart_init(void)
     USART2_BRR = 0x8B;
 
     // Enable Transmitter, Receiver and USART Peripheral
-    USART2_CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_UE;
+    USART2_CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_UE | USART_CR1_RXNEIE;
 
+    // Enable USART2 interrupt in NVIC
+    NVIC_ISER1 |= USART_NVIC_EN;
 }
 
 void uart_write_char(uint8_t ch)
