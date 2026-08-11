@@ -29,8 +29,8 @@
   - [x] 2.3 Implement `USART2_IRQHandler()` in `src/main.c` (override default weak handler in `stm32_startup.c`)
   - [x] 2.4 Verify background execution: LED blinks in `main()` while UART receives and echos characters asynchronously
 
-- [ ] **Phase 3: Data Buffering Architectures (Ring Buffer vs. Ping-Pong Buffer)**
-  - [ ] 3.1 Implement **Circular (Ring) Buffer** for byte-by-byte streaming
+- [x] **Phase 3: Data Buffering Architectures (Ring Buffer vs. Ping-Pong Buffer)**
+  - [x] 3.1 Implement **Circular (Ring) Buffer** for byte-by-byte streaming
     - Implement SPSC lock-free FIFO (`ring_buf_put`, `ring_buf_get`)
     - Store incoming RX bytes inside ISR into Ring Buffer
     - Process and echo bytes in main background loop
@@ -50,3 +50,5 @@
 ## Log / Progress Notes
 * **2026-08-08**: Created `progress.md` roadmap and workspace skill `.agents/skills/stm32-baremetal-uart/SKILL.md`. Fixed Makefile pattern rule for driver source directory. Completed Phase 1 (Bare-metal polling UART driver with `uart_init`, `uart_write_char`, `uart_read_char`, `uart_write_string`, and loopback echo in `main.c`). Build verified cleanly (0 errors, 0 warnings). Next step tomorrow: Phase 2 (Interrupt-driven driver with NVIC IRQ #38).
 * **2026-08-09**: Completed Phase 2 (Interrupt-Driven UART Driver). Added `USART_CR1_RXNEIE` & `NVIC_ISER1` definitions in `uart.h`, enabled IRQ 38 in `uart_init()`, and implemented `USART2_IRQHandler()` in `main.c` with `USART_SR_RXNE` flag check. Green LED blinks continuously in background loop while UART handles I/O asynchronously in ISR. Compilation verified (0 errors, 0 warnings).
+* **2026-08-10**: Completed Phase 3.1 Circular (Ring) Buffer. Implemented SPSC lock-free FIFO queue (`ring_buf_put`, `ring_buf_get`) with 1-slot-unused pattern (`((head + 1) & (size - 1)) == tail`). Integrated with `USART2_IRQHandler()` and `main()` loop. Clean compilation verified (0 errors, 0 warnings). Next session: Phase 3.2 (Ping-Pong / Double Buffering for frame/block processing).
+
