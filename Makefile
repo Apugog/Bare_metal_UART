@@ -14,6 +14,7 @@ LDFLAGS = -mcpu=$(MACH) -mthumb -mfloat-abi=soft --specs=nano.specs -T $(LINKER_
 OBJS = $(BUILD_DIR)/main.o \
        $(BUILD_DIR)/led.o \
 	   $(BUILD_DIR)/uart.o \
+	   $(BUILD_DIR)/ring_buffer.o \
        $(BUILD_DIR)/stm32_startup.o \
        $(BUILD_DIR)/syscalls.o
 

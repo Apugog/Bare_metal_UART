@@ -1,47 +1,10 @@
 #include <stdint.h>
 #include <stdbool.h>
-#include <stdlib.h>
 #include "led.h"
 #include "uart.h"
+#include "ring_buffer.h"
 
-#define BUFFER_SIZE 32
-
-typedef struct ring_buff{
-	volatile size_t head;
-	volatile size_t tail;
-	uint8_t ring_buff[BUFFER_SIZE];
-	size_t size;
-} ring_buff;
-
-ring_buff ring;
-
-void buff_init(ring_buff* ring)
-{
-	ring->head = 0;
-	ring->tail = 0;
-	ring->size = BUFFER_SIZE;
-}
-
-bool ring_buf_put(ring_buff* ring, uint8_t data){
-	if(((ring->head + 1) & (ring->size - 1)) == ring->tail){
-		return false;
-	}
-	ring->ring_buff[ring->head] = data;
-	ring->head = (ring->head + 1) & (ring->size - 1);
-
-	return true;
-}
-
-bool ring_buf_get(ring_buff* ring, uint8_t *data){
-	if(ring->head == ring->tail){
-		return false;
-	}
-	*data = ring->ring_buff[ring->tail];
-	ring->tail = (ring->tail + 1) & (ring->size - 1);
-
-	return true;
-}
-
+ring_buff_t ring;
 
 void USART2_IRQHandler(void)
 {
@@ -55,7 +18,7 @@ void USART2_IRQHandler(void)
 
 int main(void)
 {
-	buff_init(&ring);
+	ring_buf_init(&ring);
 	led_init_all();
 	uart_init();
 	uart_write_string("\r\n--- STM32F407 Bare-Metal UART Initialized ---\r\n");
