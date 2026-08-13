@@ -2,27 +2,29 @@
 #include <stdbool.h>
 #include "led.h"
 #include "uart.h"
-#include "ring_buffer.h"
+#include "ping_pong_buffer.h"
 
-ring_buff_t ring;
+pingpong_buf_t pp;
 
 void USART2_IRQHandler(void)
 {
 	if( USART2_SR & USART_SR_RXNE)
 	{
-		// Blocking read: wait for incoming character from terminal
 		uint8_t ch = (uint8_t)(USART2_DR & 0xFF);
-		ring_buf_put(&ring, ch);
+		pingpong_put_char(&pp, ch);
 	}
 }
 
 int main(void)
 {
-	ring_buf_init(&ring);
+	pingpong_init(&pp);
 	led_init_all();
 	uart_init();
 	uart_write_string("\r\n--- STM32F407 Bare-Metal UART Initialized ---\r\n");
 	uart_write_string("Type any character to echo back:\r\n");
+
+	char *frame = NULL;
+	uint32_t len = 0;
 
 	while(1)
 	{
@@ -34,10 +36,13 @@ int main(void)
 		
 		delay(DELAY_COUNT_1S);
 
-		uint8_t rx_byte;
-		if(ring_buf_get(&ring,&rx_byte)){
-			uart_write_char(rx_byte); // Echo received character
+		if (pingpong_get_frame(&pp, &frame, &len))
+		{
+			uart_write_string("\r\n[FRAME RECEIVED]: ");
+			uart_write_string(frame);
+			uart_write_string("\r\n");
 		}
+
 	}
 
 	return 0;
