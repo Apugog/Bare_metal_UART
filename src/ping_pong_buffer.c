@@ -9,6 +9,11 @@ void pingpong_init(pingpong_buf_t *pp){
 }
 
 void pingpong_put_char(pingpong_buf_t *pp, uint8_t ch){
+    if (ch == '\n' && pp->write_index == 0) {
+        // Swallow lone \n in \r\n sequence to avoid duplicate empty frames
+        return;
+    }
+
     pp->buf[pp->active_bank][pp->write_index++] = ch;
     if(ch == '\r' || ch == '\n' || (pp->write_index >= PINGPONG_BUF_SIZE-1)){
         pp->buf[pp->active_bank][pp->write_index] = '\0';

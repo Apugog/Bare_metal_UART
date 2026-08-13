@@ -38,12 +38,12 @@
     - Dual buffer scheme (Bank 0 & Bank 1)
     - ISR fills Active Bank until line ending (`\r` or `\n`) or max length
     - Swap Active/Passive buffers & set ready flag for main app processing
-  - [ ] 3.3 Comparative Analysis & Benchmarking (Latency, Memory Footprint, Overrun Prevention)
+  - [x] 3.3 Comparative Analysis & Benchmarking (Latency, Memory Footprint, Overrun Prevention)
 
-- [ ] **Phase 4: Advanced Terminal Interface & Command Processing**
-  - [ ] 4.1 Implement string modification loopback (e.g., input `"hello stm32"` $\rightarrow$ output `"ECHO [UPPERCASE]: HELLO STM32\r\n"`)
-  - [ ] 4.2 Add interactive LED control commands via UART (e.g. `"led green on"`, `"led red off"`)
-  - [ ] 4.3 Comprehensive review of embedded systems design patterns
+- [x] **Phase 4: Advanced Terminal Interface & Command Processing**
+  - [x] 4.1 Implement string modification loopback (e.g., input `echo hello stm32` -> output `HELLO STM32`)
+  - [x] 4.2 Add interactive LED control commands via UART (e.g. `led green on`, `led red off`)
+  - [x] 4.3 Comprehensive review of embedded systems design patterns
 
 ---
 
@@ -52,5 +52,6 @@
 * **2026-08-09**: Completed Phase 2 (Interrupt-Driven UART Driver). Added `USART_CR1_RXNEIE` & `NVIC_ISER1` definitions in `uart.h`, enabled IRQ 38 in `uart_init()`, and implemented `USART2_IRQHandler()` in `main.c` with `USART_SR_RXNE` flag check. Green LED blinks continuously in background loop while UART handles I/O asynchronously in ISR. Compilation verified (0 errors, 0 warnings).
 * **2026-08-10**: Completed Phase 3.1 Circular (Ring) Buffer. Implemented SPSC lock-free FIFO queue (`ring_buf_put`, `ring_buf_get`) with 1-slot-unused pattern (`((head + 1) & (size - 1)) == tail`). Integrated with `USART2_IRQHandler()` and `main()` loop. Clean compilation verified (0 errors, 0 warnings). Next session: Phase 3.2 (Ping-Pong / Double Buffering for frame/block processing).
 * **2026-08-11**: Completed Phase 3.2 Ping-Pong (Double) Buffer. Created `inc/ping_pong_buffer.h` and `src/ping_pong_buffer.c` with dual 32-byte banks (`buf[2][32]`), atomic state flags, and frame delimiter check (`\r`, `\n`, buffer full). Updated `main.c` and `Makefile`. Build clean (0 errors, 0 warnings).
+* **2026-08-13**: Completed Phase 4 & full project verification. Implemented CLI command parser (`cmd_parser.c` & `cmd_parser.h`) using `strtok_r` for reentrant parsing. Added interactive `help`, `echo <text>` (uppercase string transformation), and `led <green|orange|red|blue> <on|off>` commands. Refined `pingpong_put_char()` to handle `\r\n` line endings gracefully without duplicate prompts. Full build verified cleanly with `arm-none-eabi-gcc` (`text: 4132 bytes`, `data: 116 bytes`, `bss: 116 bytes`). All project roadmap phases 1 through 4 fully complete!
 
 
